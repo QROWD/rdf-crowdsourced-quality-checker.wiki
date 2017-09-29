@@ -1,7 +1,8 @@
 Use case: Bike racks data quality checking:
 
 * Extend LinkedGeoData mappings for bike racks information
-https://github.com/GeoKnow/LinkedGeoData/blob/develop/linkedgeodata-core/src/main/resources/org/aksw/linkedgeodata/sql/Mappings.sql
+  * https://github.com/GeoKnow/LinkedGeoData/blob/develop/linkedgeodata-core/src/main/resources/org/aksw/linkedgeodata/sql/Mappings.sql
+  * http://wiki.openstreetmap.org/wiki/Tag:amenity%3Dbicycle_parking
 
 (Actually LGD should get an auto mapper for non-mapped tags)
 
@@ -17,3 +18,4 @@ http://download.geofabrik.de/europe/italy/nord-est.html
 
 * Upload to pybossa instance
 
+* Profit
