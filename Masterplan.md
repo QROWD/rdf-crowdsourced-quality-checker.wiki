@@ -18,4 +18,7 @@ http://download.geofabrik.de/europe/italy/nord-est.html
 
 * Upload to pybossa instance
 
+* Perform templating and add widgets for dynamic exploration
+  * https://github.com/GeoKnow/Jassa-UI-Angular/tree/master/jassa-ui-angular-core
+
 * Profit
