@@ -1,0 +1,45 @@
+@startuml
+box "thrid party components"
+participant "Context Broker" as ContextBroker
+participant "Quad Store" as QuadStore
+end box
+participant PybossaRDFAdapter
+participant "Pybossa Server" as PybossaServer
+participant "Pybossa Project" as PybossaProject
+participant Task
+actor User
+
+== Initialization ==
+
+create PybossaProject
+PybossaRDFAdapter -> PybossaProject : create
+PybossaRDFAdapter ->> ContextBroker : subscribe
+
+== Repetition ==
+
+ContextBroker ->> PybossaRDFAdapter : linkEvaluationRequest(Id, CanidateIds)
+activate PybossaRDFAdapter
+loop for Id and CanidateIds
+  QuadStore <- PybossaRDFAdapter : queryProperties
+  activate QuadStore
+  QuadStore -->> PybossaRDFAdapter
+  deactivate QuadStore
+end
+PybossaRDFAdapter -> PybossaServer : postTask
+deactivate PybossaRDFAdapter
+activate PybossaServer
+create Task
+PybossaServer -> Task : createTask
+loop until n_Answers
+  PybossaServer -> User : present(Task)
+  activate User
+  PybossaServer <- User : answerTask
+  deactivate User
+  PybossaServer -> Task : update
+end
+PybossaServer -> PybossaRDFAdapter : taskFinished
+deactivate PybossaServer
+activate PybossaRDFAdapter
+PybossaRDFAdapter ->> ContextBroker : publishResult
+deactivate PybossaRDFAdapter
+@enduml
